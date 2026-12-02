@@ -1,0 +1,15 @@
+{% extends "sites_conformes_core/base.html" %}
+{% load static wagtail_dsfr_tags %}
+
+{# In the head block every page keeps: page templates replace extra_js. #}
+{% block tracking %}
+  {{ block.super }}
+  {% settings_value "SF_IA_WEBMCP" as webmcp %}
+  {% if webmcp %}
+    {% settings_value "SF_IA_LLMS_TXT" as llms_txt %}
+    <script defer
+            src="{% static 'sites_conformes_ia/webmcp.js' %}"
+            data-search-url="{% url 'cms_search' %}"
+            {% if llms_txt %}data-llms-url="{% url 'llms_txt' %}"{% endif %}></script>
+  {% endif %}
+{% endblock tracking %}
